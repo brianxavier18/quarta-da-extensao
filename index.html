@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quarta da Extensão — Família ao Cubo | Estoke ao Cubo</title>
+  <link rel="icon" href="assets/cubo-base.png" />
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181b;
+      --surface-2: #27272a;
+      --border: #3f3f46;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: rgba(37, 99, 235, 0.16);
+      --blue-light: #93c5fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.14), transparent 42%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      padding-bottom: 120px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand img { width: 36px; height: 36px; }
+
+    .pill {
+      display: inline-block;
+      background: var(--blue-soft);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: var(--blue-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero {
+      max-width: 780px;
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 14px 0 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 680px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-light);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-head img {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .ep-tag {
+      font-size: 11px;
+      color: var(--blue-light);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #d4d4d8;
+    }
+
+    .bridge-quote {
+      background: var(--surface-2);
+      border-left: 3px solid var(--blue);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover { background: var(--blue-hover); }
+
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.secondary:hover { background: #3f3f46; }
+
+    .how-to {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 40px;
+    }
+
+    .how-to h3 { font-size: 16px; margin-bottom: 10px; }
+    .how-to ol { padding-left: 20px; color: var(--muted); font-size: 14px; display: grid; gap: 6px; }
+    .how-to code {
+      background: var(--surface-2);
+      color: var(--blue-light);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    /* Banner fixo de conversão para o PDV Estoke ao Cubo */
+    .sticky-pdv {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(24, 24, 27, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--blue);
+      padding: 14px 20px;
+    }
+
+    .sticky-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sticky-text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      max-width: 720px;
+    }
+
+    .sticky-text img { width: 32px; height: 32px; flex-shrink: 0; }
+    .sticky-text strong { color: #fff; }
+    .sticky-text span { color: var(--muted); }
+
+    .sticky-cta {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/cubo-base.png" alt="Estoke ao Cubo" />
+        <span>Estoke ao Cubo · Ferramentas Gratuitas</span>
+      </div>
+      <span class="pill">Temporada 1 · Quarta da Extensão</span>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Opera &amp; Google Chrome · Manifest V3 · Open Source</span>
+      <h1>Se uma extensão gratuita já facilita um pedaço chato do seu dia, imagine a operação inteira.</h1>
+      <p>
+        Baixe gratuitamente as extensões oficiais da série <strong>Quarta da Extensão</strong> para proteger prints,
+        calcular orçamentos na conversa e agilizar seu atendimento no WhatsApp Web.
+      </p>
+    </section>
+
+    <h2 class="section-title">Temporada 1 — Os 3 Episódios Oficiais</h2>
+    <section class="grid-3">
+      <!-- Episódio #01 -->
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/desfoque.png" alt="Desfoque ao Cubo" />
+          <div>
+            <div class="ep-tag">Episódio #01 · 15/12 e 16/12</div>
+            <h2>Desfoque ao Cubo</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Esconda automaticamente <strong>CPF, CNPJ, valores em R$, e-mail, telefone e chave Pix</strong> ao tirar prints
+          de telas de atendimento ou gestão, ou use <code>Alt+Shift+S</code> para borrar manualmente.
+        </p>
+        <blockquote class="bridge-quote">
+          “Facilitamos o print sem vazar dados. No PDV do Estoke ao Cubo, você já tem comprovantes e relatórios limpos sem precisar improvisar.”
+        </blockquote>
+        <div class="card-actions">
+          <a class="btn" href="https://github.com/brianxavier18/desfoque-ao-cubo/releases/latest" target="_blank" rel="noopener" data-ext="desfoque-ao-cubo">Baixar Extensão</a>
+          <a class="btn secondary" href="https://github.com/brianxavier18/desfoque-ao-cubo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <!-- Episódio #02 -->
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/calc.png" alt="Calc ao Cubo" />
+          <div>
+            <div class="ep-tag">Episódio #02 · 22/12 e 23/12</div>
+            <h2>Calc ao Cubo</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Calcule descontos, markup, parcelas, prazos em dias úteis e câmbio direto no campo de texto
+          (ex.: <code>=150*3+12%</code> + <code>Tab</code>) sem sair do WhatsApp Web.
+        </p>
+        <blockquote class="bridge-quote">
+          “A extensão agiliza a conta na conversa. Quando a venda fecha, o PDV do Estoke ao Cubo calcula, registra o caixa e dá baixa no estoque na hora.”
+        </blockquote>
+        <div class="card-actions">
+          <a class="btn" href="https://github.com/brianxavier18/calc-ao-cubo/releases/latest" target="_blank" rel="noopener" data-ext="calc-ao-cubo">Baixar Extensão</a>
+          <a class="btn secondary" href="https://github.com/brianxavier18/calc-ao-cubo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <!-- Episódio #03 -->
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/link.png" alt="Link ao Cubo & Correção ao Cubo" />
+          <div>
+            <div class="ep-tag">Episódio #03 (Final) · 29/12 e 30/12</div>
+            <h2>Link &amp; Correção ao Cubo</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Agilize o atendimento no WhatsApp Web: confira links suspeitos segurando <code>Alt</code> antes de clicar e escreva
+          respostas em português formal sem erros em <code>0ms</code>.
+        </p>
+        <blockquote class="bridge-quote">
+          “Criamos 3 extensões para facilitar seu atendimento. Em 2027, centralize tudo no PDV do Estoke ao Cubo para vender sem caos.”
+        </blockquote>
+        <div class="card-actions">
+          <a class="btn" href="https://github.com/brianxavier18/link-ao-cubo/releases/latest" target="_blank" rel="noopener" data-ext="link-ao-cubo">Baixar Link ao Cubo</a>
+          <a class="btn secondary" href="https://github.com/brianxavier18/correcao-ao-cubo" target="_blank" rel="noopener">Correção ao Cubo</a>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="section-title">Bônus — Mais ferramentas da Família ao Cubo</h2>
+    <section class="grid-3">
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/preco.png" alt="Preço ao Cubo" />
+          <div>
+            <div class="ep-tag">Finanças &amp; Compras</div>
+            <h2>Preço ao Cubo</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Selecione qualquer preço para ver o valor em R$ com IOF, quantas horas do seu trabalho ele custa e os juros reais embutidos no parcelamento.
+        </p>
+        <div class="card-actions">
+          <a class="btn secondary" href="https://github.com/brianxavier18/preco-ao-cubo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/silencio.png" alt="Silêncio ao Cubo" />
+          <div>
+            <div class="ep-tag">Áudio &amp; Foco</div>
+            <h2>Silêncio ao Cubo</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Pula-silêncio automático via Web Audio API para aulas no YouTube e áudios longos no WhatsApp Web, com marcação de timestamps em Markdown.
+        </p>
+        <div class="card-actions">
+          <a class="btn secondary" href="https://github.com/brianxavier18/silencio-ao-cubo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/aba.png" alt="Aba ao Cubo" />
+          <div>
+            <div class="ep-tag">Produtividade</div>
+            <h2>Aba ao Cubo</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Fila de leitura efêmera anti-cemitério de abas: limite máximo de 7 itens com validade automática (<code>Alt+Shift+L</code>).
+        </p>
+        <div class="card-actions">
+          <a class="btn secondary" href="https://github.com/brianxavier18/aba-ao-cubo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="instalar" class="how-to">
+      <h3>Como instalar no Opera ou Chrome em 30 segundos</h3>
+      <ol>
+        <li>Baixe e descompacte o pacote <code>.zip</code> da extensão desejada (ou aguarde o link direto da loja Opera Add-ons / Chrome Web Store).</li>
+        <li>No Opera acesse <code>opera://extensions</code> (<code>Ctrl+Shift+E</code>) ou no Chrome acesse <code>chrome://extensions</code>.</li>
+        <li>Ative o <strong>Modo do desenvolvedor</strong> no canto superior direito e clique em <strong>Carregar sem compactação</strong> selecionando a pasta da extensão.</li>
+      </ol>
+      <p style="margin-top: 14px; font-size: 13px; color: var(--muted);">
+        <a href="privacidade.html" style="color: var(--blue-light); text-decoration: none;">Política de Privacidade (Família ao Cubo)</a> ·
+        <a href="https://github.com/brianxavier18/ao-cubo-template" target="_blank" rel="noopener" style="color: var(--blue-light); text-decoration: none;">Template Open Source</a>
+      </p>
+    </section>
+  </div>
+
+  <!-- Banner fixo de conversão para o PDV Estoke ao Cubo -->
+  <div class="sticky-pdv">
+    <div class="sticky-inner">
+      <div class="sticky-text">
+        <img src="assets/cubo-base.png" alt="Estoke ao Cubo PDV" />
+        <div>
+          <strong>Gostou de ganhar tempo com as extensões?</strong>
+          <span>Conheça o PDV Estoke ao Cubo — o facilitador completo para suas vendas, estoque e caixa.</span>
+        </div>
+      </div>
+      <div class="sticky-cta">
+        <a class="btn" href="https://estoke-ao-cubo.pages.dev" target="_blank" rel="noopener">Conhecer o PDV Estoke ao Cubo</a>
+        <a class="btn secondary" href="https://estoke-ao-cubo.pages.dev" target="_blank" rel="noopener">Ver Demonstração</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

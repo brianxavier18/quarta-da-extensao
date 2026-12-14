@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Família ao Cubo | Estoke ao Cubo</title>
+  <link rel="icon" href="assets/cubo-base.png" />
+  <style>
+    body {
+      background: #0f0f12;
+      color: #f4f4f5;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      border-radius: 14px;
+      padding: 28px 32px;
+    }
+    h1 { font-size: 26px; margin-top: 0; }
+    h2 { font-size: 17px; color: #93c5fd; margin-top: 26px; }
+    p, li { color: #d4d4d8; font-size: 14px; }
+    code {
+      background: #27272a;
+      color: #93c5fd;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    hr { border: none; border-top: 1px solid #27272a; margin: 28px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./">← Voltar para Quarta da Extensão</a></p>
+    <h1>Política de Privacidade — Família ao Cubo</h1>
+    <p><strong>Última atualização:</strong> 14 de dezembro de 2026</p>
+
+    <h2>1. Visão Geral (PT-BR)</h2>
+    <p>
+      As extensões da <strong>Família ao Cubo</strong> (<em>Correção ao Cubo, Desfoque ao Cubo, Calc ao Cubo,
+      Preço ao Cubo, Silêncio ao Cubo, Link ao Cubo e Aba ao Cubo</em>) foram projetadas com foco em privacidade local.
+      <strong>Não coletamos, não armazenamos, não vendemos e não transmitimos</strong> dados pessoais, histórico de
+      navegação ou credenciais para servidores próprios.
+    </p>
+    <p>
+      Todas as preferências, dicionários personalizados, filas de abas e anotações ficam salvos exclusivamente no
+      navegador do usuário via <code>chrome.storage.local</code>.
+    </p>
+
+    <h2>2. Uso de APIs Externas por Extensão</h2>
+    <ul>
+      <li><strong>Desfoque ao Cubo, Silêncio ao Cubo e Aba ao Cubo:</strong> funcionam 100% offline, sem nenhuma requisição externa.</li>
+      <li><strong>Calc ao Cubo e Preço ao Cubo:</strong> consultam apenas cotações públicas de moedas (<code>https://economia.awesomeapi.com.br/</code>) com cache local de 1 hora, sem enviar nenhum texto ou dado do usuário.</li>
+      <li><strong>Correção ao Cubo:</strong> a correção instantânea roda 100% offline. Apenas a análise gramatical opcional de frase envia o texto digitado no campo ativo via HTTPS para a API pública do LanguageTool (<code>https://api.languagetool.org/v2/check</code>).</li>
+      <li><strong>Link ao Cubo:</strong> toda análise de phishing e remoção de rastreadores ocorre localmente. Apenas quando o usuário clica explicitamente em <em>"Revelar destino"</em> num encurtador, uma requisição <code>HEAD</code> é feita sob demanda para descobrir a URL final.</li>
+    </ul>
+
+    <hr />
+
+    <h2>3. Privacy Policy (English)</h2>
+    <p>
+      The <strong>Família ao Cubo</strong> browser extensions (<em>Correção ao Cubo, Desfoque ao Cubo, Calc ao Cubo,
+      Preço ao Cubo, Silêncio ao Cubo, Link ao Cubo, and Aba ao Cubo</em>) are built with a local-first privacy architecture.
+      We <strong>do not collect, store, sell, or share</strong> personal data, browsing history, or user credentials on any developer-owned servers.
+    </p>
+    <ul>
+      <li><strong>Local Storage:</strong> All settings, custom terms, reading queues, and notes remain strictly on your device via <code>chrome.storage.local</code>.</li>
+      <li><strong>External Requests:</strong> <em>Desfoque, Silêncio,</em> and <em>Aba ao Cubo</em> make zero network requests. <em>Calc</em> and <em>Preço ao Cubo</em> only fetch public currency exchange rates from AwesomeAPI. <em>Correção ao Cubo</em> sends active-field text over HTTPS to the public LanguageTool API solely for grammar checking. <em>Link ao Cubo</em> only performs a <code>HEAD</code> redirect lookup when the user explicitly clicks <em>"Revelar destino"</em> on a shortened link.</li>
+    </ul>
+
+    <p style="margin-top: 24px;">
+      Projeto mantido por <a href="https://estoke-ao-cubo.pages.dev" target="_blank" rel="noopener">Estoke ao Cubo</a> ·
+      <a href="https://github.com/brianxavier18" target="_blank" rel="noopener">GitHub @brianxavier18</a>
+    </p>
+  </div>
+</body>
+</html>
